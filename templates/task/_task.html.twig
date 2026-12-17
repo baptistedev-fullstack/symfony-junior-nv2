@@ -1,0 +1,18 @@
+<li id="task-{{ task.id }}">
+    {# « Modifier » remplace le contenu de cette frame par celui de la même frame dans edit.html.twig. #}
+    <turbo-frame id="task-{{ task.id }}-frame" class="task">
+        <form class="task-state" method="post" action="{{ path('app_task_state', view.query|merge({id: task.id})) }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('task') }}">
+            {# La valeur voulue, pas une bascule : envoyer deux fois le formulaire donne le même résultat. #}
+            <input type="hidden" name="done" value="{{ task.done ? '0' : '1' }}">
+            <button type="submit" id="toggle-{{ task.id }}" class="toggle" role="checkbox" aria-checked="{{ task.done ? 'true' : 'false' }}">{{ task.title }}</button>
+        </form>
+        <div class="task-actions">
+            <a id="edit-{{ task.id }}" href="{{ path('app_task_edit', view.query|merge({id: task.id})) }}">Modifier<span class="visually-hidden"> la tâche « {{ task.title }} »</span></a>
+            <form method="post" action="{{ path('app_task_delete', view.query|merge({id: task.id})) }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('task') }}">
+                <button type="submit" id="delete-{{ task.id }}" class="delete">Supprimer<span class="visually-hidden"> la tâche « {{ task.title }} »</span></button>
+            </form>
+        </div>
+    </turbo-frame>
+</li>

@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable - Liste de tâches{% endblock %}
+
+{# Aucun message flash ici : le lire l'efface, et une image manquante ferait disparaître celui de la page suivante. #}
+{% block body %}
+    <h1>Cette page n'existe pas.</h1>
+    <p><a href="{{ path('app_task_index') }}">Retour à la liste</a></p>
+{% endblock %}

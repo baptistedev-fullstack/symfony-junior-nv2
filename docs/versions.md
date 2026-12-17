@@ -1,0 +1,106 @@
+# Versions
+
+Les versions de ce niveau. [tests/Docs/DocsConsistencyTest.php](../tests/Docs/DocsConsistencyTest.php) compare ce document à [composer.lock](../composer.lock), [composer.json](../composer.json), [importmap.php](../importmap.php), au [Dockerfile](../Dockerfile) et à [compose.yaml](../compose.yaml) : le test échoue si une version ne correspond plus.
+
+Pour lire une contrainte comme `8.2.*` ou `^3.8`, voir [la fiche sur Composer](https://github.com/baptistedev-fullstack/symfony-debutant-nv1/blob/main/docs/formations/02-composer-et-flex.md).
+
+## Socle
+
+| Élément | Version | Rôle |
+|---|---|---|
+| PHP | 8.5.12 | Le langage. Version de l'image Docker, et minimum exigé par `composer.json` |
+| Symfony | `8.2.*` | Le framework. Les composants Symfony sont limités à cette branche |
+| FrankenPHP | 1.13.5 | Le serveur web et PHP, voir [docker.md](docker.md) |
+| PostgreSQL | 16 | La base de données, image `postgres:16-alpine` lancée par [compose.yaml](../compose.yaml) |
+
+La CI demande PHP `8.5` : elle reçoit la dernière version disponible de cette branche.
+
+Le numéro majeur de PostgreSQL apparaît aussi dans [.env](../.env) et dans [ci.yml](../.github/workflows/ci.yml). [DatabaseConfigTest](../tests/Config/DatabaseConfigTest.php) compare `.env` à `compose.yaml`. Rien ne vérifie la CI : en changeant de version, pensez-y.
+
+## Paquets JavaScript
+
+Ils ne sont pas dans `composer.json`, mais dans [importmap.php](../importmap.php) :
+
+| Paquet | Version | Rôle |
+|---|---|---|
+| `@hotwired/turbo` | 8.0.23 | Remplace des morceaux de page, voir [la fiche 4](formations/04-turbo-drive.md) |
+| `@hotwired/stimulus` | 3.2.2 | Relie du JavaScript à des éléments HTML, voir [la fiche 6](formations/06-stimulus.md) |
+
+Deux paquets PHP font le lien avec Symfony : `symfony/ux-turbo` et `symfony/stimulus-bundle`. Ils ont leur propre numéro, sans rapport avec celui de Symfony ni avec celui du paquet JavaScript.
+
+```bash
+php bin/console importmap:outdated
+php bin/console importmap:audit
+```
+
+La première commande cherche des versions plus récentes. La seconde cherche des failles connues. Voir [la fiche 3](formations/03-dependances-javascript-sures.md).
+
+## Paquets de production (`require`)
+
+| Paquet | Version | Rôle |
+|---|---|---|
+| `doctrine/doctrine-bundle` | 3.4.2 | L'intégration de Doctrine dans Symfony |
+| `doctrine/doctrine-migrations-bundle` | 4.0.1 | Les migrations |
+| `doctrine/orm` | 3.8.0 | L'ORM : l'entité `Task`, son dépôt et l'`EntityManager` |
+| `symfony/asset` | v8.2.2 | Les adresses des fichiers publics |
+| `symfony/asset-mapper` | v8.2.1 | Les scripts et les styles, sans outil Node |
+| `symfony/clock` | v8.2.0 | Le type `DatePoint`, pour la date de création |
+| `symfony/console` | v8.2.2 | Les commandes |
+| `symfony/dotenv` | v8.2.2 | La lecture des fichiers `.env` |
+| `symfony/flex` | v2.12.0 | Le plugin Composer qui applique les recettes |
+| `symfony/form` | v8.2.2 | Les formulaires |
+| `symfony/framework-bundle` | v8.2.2 | Le cœur de Symfony |
+| `symfony/http-client` | v8.2.2 | Les requêtes d'AssetMapper, pour télécharger et vérifier les paquets JavaScript |
+| `symfony/runtime` | v8.2.1 | Le démarrage de l'application depuis `public/index.php` |
+| `symfony/security-csrf` | v8.2.0 | La protection CSRF, sans le reste de la sécurité |
+| `symfony/stimulus-bundle` | v3.9.0 | Le chargement des contrôleurs Stimulus |
+| `symfony/translation` | v8.2.2 | Les messages de Symfony en français |
+| `symfony/twig-bundle` | v8.2.1 | L'intégration de Twig |
+| `symfony/ux-turbo` | v3.9.1 | L'intégration de Turbo |
+| `symfony/validator` | v8.2.2 | Les contraintes de l'objet de saisie |
+| `symfony/yaml` | v8.2.2 | La lecture des fichiers YAML |
+
+## Paquets de développement (`require-dev`)
+
+| Paquet | Version | Rôle |
+|---|---|---|
+| `dama/doctrine-test-bundle` | v8.8.0 | L'annulation des écritures en base après chaque test |
+| `doctrine/doctrine-fixtures-bundle` | 4.3.1 | La commande `doctrine:fixtures:load`, qui **vide la base** avant de la remplir |
+| `friendsofphp/php-cs-fixer` | v3.95.33 | La mise en forme du code |
+| `phpstan/extension-installer` | 1.4.4 | Le chargement automatique des extensions de PHPStan |
+| `phpstan/phpstan` | 2.4.0 | L'analyse du code sans l'exécuter |
+| `phpstan/phpstan-doctrine` | 2.1.9 | Ce que PHPStan doit savoir de Doctrine |
+| `phpstan/phpstan-symfony` | 2.1.3 | Ce que PHPStan doit savoir de Symfony |
+| `phpunit/phpunit` | 13.5.4 | Le lancement des tests |
+| `symfony/browser-kit` | v8.2.2 | Le navigateur simulé des tests |
+| `symfony/css-selector` | v8.2.1 | Les sélecteurs CSS dans les assertions |
+| `symfony/maker-bundle` | 1.68.0 | Les commandes `make:*` |
+| `symfony/stopwatch` | v8.2.0 | Les durées affichées par le Profiler |
+| `symfony/web-profiler-bundle` | v8.2.2 | La barre de debug et le Profiler |
+
+`pcov`, qui mesure la couverture, est une extension de PHP. Elle est installée dans l'image par le [Dockerfile](../Dockerfile) et dans la CI par `setup-php`.
+
+## Comment le projet a été créé
+
+```bash
+symfony new Junior-Nv2 --version=8.2
+cd Junior-Nv2
+composer config extra.symfony.docker true
+composer config allow-plugins.phpstan/extension-installer true
+composer require symfony/orm-pack symfony/twig-bundle symfony/asset symfony/form symfony/validator symfony/security-csrf symfony/translation symfony/clock symfony/http-client
+composer require --dev symfony/test-pack symfony/maker-bundle symfony/profiler-pack orm-fixtures dama/doctrine-test-bundle phpstan/phpstan phpstan/extension-installer phpstan/phpstan-symfony phpstan/phpstan-doctrine friendsofphp/php-cs-fixer
+```
+
+Puis, une fois la liste utilisable sans JavaScript :
+
+```bash
+composer require symfony/asset-mapper symfony/stimulus-bundle symfony/ux-turbo
+```
+
+Cet ordre est celui de [l'amélioration progressive](formations/01-amelioration-progressive.md). L'historique Git le montre : la liste existe dans un commit, Turbo arrive dans le suivant.
+
+Les recettes de cette dernière commande ajoutent aussi deux fichiers que le projet a retirés, `csrf_protection_controller.js` et `ux_turbo.yaml`. La raison est dans [la fiche 1](formations/01-amelioration-progressive.md#la-protection-csrf-ne-dépend-pas-dun-script).
+
+## Durée de vie
+
+`php bin/console about` indique la fin de maintenance de Symfony 8.2, en juillet 2027 : ce n'est pas une version à support long. PostgreSQL 16 est maintenu [jusqu'en novembre 2028](https://www.postgresql.org/support/versioning/).

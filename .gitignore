@@ -21,5 +21,12 @@
 /.phpunit.cache/
 ###< phpunit/phpunit ###
 
+.DS_Store
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###
+
 # Toujours en dernière ligne : ignore toutes les clés de déchiffrement.
 /config/secrets/**/*.decrypt.private.php

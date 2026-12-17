@@ -1,0 +1,36 @@
+<section id="tasks" aria-labelledby="list-title">
+    <div class="list-header">
+        {# tabindex="-1" : le focus peut y être placé, sans ajouter d'arrêt à la touche Tab. #}
+        <h2 id="list-title" tabindex="-1">Tâches</h2>
+        <p id="todo-count">
+            {%- if view.todoCount == 0 -%}
+                Rien à faire
+            {%- elseif view.todoCount == 1 -%}
+                1 tâche à faire
+            {%- else -%}
+                {{ view.todoCount }} tâches à faire
+            {%- endif -%}
+        </p>
+    </div>
+
+    <nav class="choices" aria-label="Filtrer les tâches">
+        {% for filter in enum_cases('App\\Task\\TaskFilter') %}
+            <a href="{{ path('app_task_index', view.query|merge({etat: filter.value})) }}"{% if filter == view.filter %} aria-current="true"{% endif %}>{{ filter.label }}</a>
+        {% endfor %}
+    </nav>
+    <nav class="choices" aria-label="Trier les tâches">
+        {% for sort in enum_cases('App\\Task\\TaskSort') %}
+            <a href="{{ path('app_task_index', view.query|merge({tri: sort.value})) }}"{% if sort == view.sort %} aria-current="true"{% endif %}>{{ sort.label }}</a>
+        {% endfor %}
+    </nav>
+
+    {% if view.tasks is empty %}
+        <p>Aucune tâche ici.</p>
+    {% else %}
+        <ul class="tasks">
+            {% for task in view.tasks %}
+                {{ include('task/_task.html.twig') }}
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>

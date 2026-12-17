@@ -2,7 +2,11 @@
 # Enable stateless CSRF protection
 framework:
     csrf_protection:
+        # Symfony contrôle l'origine de la requête, avec ou sans JavaScript. Les recettes de Stimulus et de Turbo
+        # ajoutaient csrf_protection_controller.js et « check_header: true ». Ils sont retirés : après un envoi
+        # validé par ce script, la session refuse tout envoi fait sans lui (JavaScript coupé, script bloqué).
         stateless_token_ids:
             - authenticate
             - logout
             - switch_user
+            - task
