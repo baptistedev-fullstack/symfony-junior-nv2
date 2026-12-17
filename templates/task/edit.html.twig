@@ -10,7 +10,8 @@
     <turbo-frame id="task-{{ task.id }}-frame" data-turbo="false">
         {{ form_start(form, {action: path('app_task_edit', view.query|merge({id: task.id}))}) }}
             {{ form_errors(form) }}
-            {{ form_row(form.title, {attr: {autofocus: true}}) }}
+            {# Plusieurs lignes peuvent être ouvertes à la fois dans la liste : chaque champ a son id. #}
+            {{ form_row(form.title, {id: 'edit_title_' ~ task.id, attr: {autofocus: true}}) }}
             <div class="form-actions">
                 <button type="submit">Enregistrer</button>
                 <a href="{{ path('app_task_index', view.query) }}">Annuler</a>

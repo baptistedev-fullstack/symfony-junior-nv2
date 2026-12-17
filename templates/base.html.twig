@@ -7,7 +7,7 @@
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
         {# Avec « Précédent », Turbo redemande la page au lieu de montrer une copie au compteur dépassé. #}
         <meta name="turbo-cache-control" content="no-cache">
-        {# Sinon, hors ligne, le simple survol d'un lien lance un préchargement et affiche l'alerte de panne. #}
+        {# Sinon, le simple survol d'un lien envoie une requête, et efface l'alerte de panne. #}
         <meta name="turbo-prefetch" content="false">
 
         {# Les feuilles de style importées par assets/app.js sont aussi ajoutées ici, en balises <link>. #}

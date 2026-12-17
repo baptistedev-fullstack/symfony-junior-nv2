@@ -59,12 +59,12 @@ class TaskActionsTest extends WebTestCase
     {
         $id = $this->createTask('Acheter du pain')->getId();
 
-        foreach (['task' => '/', 'edit' => "/taches/$id/modifier"] as $form => $path) {
+        foreach ([['task', '/', 'task_title'], ['edit', "/taches/$id/modifier", "edit_title_$id"]] as [$form, $path, $field]) {
             $this->client->request('POST', $path, [$form => ['title' => $title, '_token' => 'csrf-token']], server: self::SAME_ORIGIN);
 
             $this->assertResponseStatusCodeSame(422);
             $this->assertSelectorCount(1, '.form-errors li');
-            $this->assertSelectorTextSame("#{$form}_title_error1", 'Erreur : '.$message);
+            $this->assertSelectorTextSame("#{$field}_error1", 'Erreur : '.$message);
             $tasks = $this->allTasks();
             $this->assertCount(1, $tasks);
             $this->assertSame('Acheter du pain', $tasks[0]->getTitle());

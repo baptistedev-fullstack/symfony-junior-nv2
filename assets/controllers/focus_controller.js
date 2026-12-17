@@ -1,45 +1,50 @@
 import { Controller } from '@hotwired/stimulus';
 
 /*
- * Rend le focus du clavier quand l'élément actif a disparu avec l'ancienne liste.
+ * Quand un flux remplace la liste, garde les lignes ouvertes en modification et le focus du clavier.
  */
 export default class extends Controller {
-    static targets = ['list'];
-
-    remember(event) {
-        this.rowId = event.target.closest('li')?.id;
+    // Un flux répond à ce formulaire : sa ligne est enregistrée (ou a disparu), elle peut se fermer.
+    markSaved({ target, detail }) {
+        if (target.matches('form[name="edit"]') && detail.fetchResponse.contentType?.includes('turbo-stream')) {
+            target.dataset.saved = '';
+        }
     }
 
-    // La nouvelle liste est dans la page. turbo:submit-end arrive parfois avant elle : on ne s'y fie pas.
-    listTargetConnected() {
-        this.focusRow(this.rowId);
-        this.rowId = undefined;
-    }
-
-    // Après « Annuler », seule la frame de la ligne a changé.
-    restore(event) {
-        this.focusRow(event.target.closest('li')?.id);
-    }
-
-    async focusRow(rowId) {
-        if (!rowId) {
+    // Tout est lu juste avant le remplacement, et non à l'envoi : plusieurs réponses peuvent se suivre.
+    // data-turbo-permanent ne sert pas ici : Turbo le lit avant que le flux ne soit appliqué.
+    keepState({ detail }) {
+        if (detail.newStream.target !== 'tasks') {
             return;
         }
 
-        // Turbo rend lui-même le focus à l'élément de même id, une image plus tard : on passe après lui.
-        await nextFrame();
-        await nextFrame();
+        const render = detail.render;
+        detail.render = async (stream) => {
+            const active = this.element.contains(document.activeElement) ? document.activeElement : null;
+            const rowId = active?.closest('li[id]')?.id;
+            const drafts = this.element.querySelectorAll('form[name="edit"]:not([data-saved])');
+            const openRows = Array.from(drafts, (form) => form.closest('turbo-frame'));
 
-        // Ne jamais prendre le focus à un élément que la personne utilise.
-        if (document.activeElement && document.activeElement !== document.body) {
-            return;
+            await render(stream);
+
+            openRows.forEach((frame) => document.getElementById(frame.id)?.replaceWith(frame));
+            if (active) {
+                (active.isConnected ? active : findReplacement(active.id, rowId))?.focus({ preventScroll: true });
+            }
+        };
+    }
+
+    // Après « Annuler », seule la frame de la ligne a changé. À l'ouverture, le champ a déjà le focus.
+    restore({ target }) {
+        if (document.activeElement === document.body) {
+            findReplacement(null, target.closest('li')?.id)?.focus({ preventScroll: true });
         }
-
-        const link = document.getElementById(rowId.replace('task-', 'edit-'));
-        (link ?? document.getElementById('list-title'))?.focus();
     }
 }
 
-function nextFrame() {
-    return new Promise((resolve) => requestAnimationFrame(resolve));
+// Le même élément, sinon le lien « Modifier » de sa ligne, sinon le titre de la liste.
+function findReplacement(id, rowId) {
+    return (id && document.getElementById(id))
+        || (rowId && document.getElementById(rowId.replace('task-', 'edit-')))
+        || document.getElementById('list-title');
 }

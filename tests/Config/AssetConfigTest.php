@@ -2,7 +2,9 @@
 
 namespace App\Tests\Config;
 
+use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\DomCrawler\Crawler;
 
 class AssetConfigTest extends WebTestCase
@@ -40,9 +42,12 @@ class AssetConfigTest extends WebTestCase
 
     public function testUpdatesWaitOneWeek(): void
     {
-        $checker = static::getContainer()->get('asset_mapper.importmap.update_checker');
+        $command = new CommandTester((new Application(static::bootKernel()))->find('debug:config'));
 
-        $this->assertSame(604800, (new \ReflectionProperty($checker, 'minimumReleaseAge'))->getValue($checker));
+        $command->execute(['name' => 'asset_mapper', 'path' => 'minimum_release_age']);
+
+        $command->assertCommandIsSuccessful();
+        $this->assertMatchesRegularExpression('/^604800$/m', $command->getDisplay());
     }
 
     /**

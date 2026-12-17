@@ -88,7 +88,7 @@ class TaskStreamTest extends WebTestCase
     {
         $id = $this->createTask('Acheter du pain')->getId();
 
-        foreach (['ajouter' => 'task_title', 'modifier' => 'edit_title'] as $action => $field) {
+        foreach (['ajouter' => 'task_title', 'modifier' => "edit_title_$id"] as $action => $field) {
             $this->submit($action, $id, title: '   ');
 
             $this->assertResponseStatusCodeSame(422);
@@ -97,7 +97,7 @@ class TaskStreamTest extends WebTestCase
             // Turbo remplace le champ : sans autofocus, le focus serait perdu.
             $this->assertSelectorExists("#{$field}[autofocus]");
         }
-        $this->assertSelectorExists("turbo-frame#task-$id-frame #edit_title");
+        $this->assertSelectorExists("turbo-frame#task-$id-frame #edit_title_$id");
     }
 
     #[DataProvider('actionsOnATask')]
@@ -156,8 +156,22 @@ class TaskStreamTest extends WebTestCase
         $this->assertSelectorCount(1, 'turbo-frame');
         // Ouverte seule, cette page n'a pas de liste qu'un flux pourrait mettre à jour.
         $this->assertSelectorExists('turbo-frame[data-turbo="false"]');
-        $this->assertSelectorExists("turbo-frame#task-$id-frame form #edit_title[autofocus]");
+        $this->assertSelectorExists("turbo-frame#task-$id-frame form #edit_title_{$id}[autofocus]");
         $this->assertAnySelectorTextSame("turbo-frame#task-$id-frame a", 'Annuler');
+    }
+
+    /**
+     * Deux lignes peuvent être ouvertes ensemble : un id commun lierait le libellé et l'erreur au mauvais champ.
+     */
+    public function testEditFieldHasItsOwnIdForEachTask(): void
+    {
+        foreach ([$this->createTask()->getId(), $this->createTask()->getId()] as $id) {
+            $this->submit('modifier', $id, title: '   ');
+
+            $this->assertSelectorExists("input#edit_title_{$id}[name=\"edit[title]\"][aria-describedby=\"edit_title_{$id}_error1\"]");
+            $this->assertSelectorExists("label[for=\"edit_title_$id\"]");
+            $this->assertSelectorExists("li#edit_title_{$id}_error1");
+        }
     }
 
     /**
