@@ -19,6 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\UX\Turbo\TurboBundle;
 
 final class TaskController extends AbstractController
 {
@@ -47,7 +48,7 @@ final class TaskController extends AbstractController
             $this->entityManager->persist(new Task((string) $data->title, new DatePoint()));
             $this->entityManager->flush();
 
-            return $this->changed($request, $this->listView($filter, $sort), 'Tâche ajoutée.');
+            return $this->changed($request, $this->listView($filter, $sort), 'Tâche ajoutée.', emptyForm: $this->createTaskForm('task', new TaskData()));
         }
 
         return $this->render('task/index.html.twig', ['view' => $this->listView($filter, $sort), 'form' => $form]);
@@ -74,7 +75,7 @@ final class TaskController extends AbstractController
 
         $task = $this->tasks->find($id);
         if (null === $task) {
-            return $this->changed($request, $this->listView($filter, $sort), self::GONE);
+            return $this->changed($request, $this->listView($filter, $sort), self::GONE, Response::HTTP_NOT_FOUND);
         }
 
         $task->markAs($done);
@@ -96,7 +97,7 @@ final class TaskController extends AbstractController
                 throw $this->createNotFoundException(self::GONE);
             }
 
-            return $this->changed($request, $this->listView($filter, $sort), self::GONE);
+            return $this->changed($request, $this->listView($filter, $sort), self::GONE, Response::HTTP_NOT_FOUND);
         }
 
         $data = new TaskData();
@@ -124,7 +125,7 @@ final class TaskController extends AbstractController
 
         $task = $this->tasks->find($id);
         if (null === $task) {
-            return $this->changed($request, $this->listView($filter, $sort), self::GONE);
+            return $this->changed($request, $this->listView($filter, $sort), self::GONE, Response::HTTP_NOT_FOUND);
         }
 
         $this->entityManager->remove($task);
@@ -135,9 +136,19 @@ final class TaskController extends AbstractController
 
     /**
      * La seule réponse à une action traitée : retour à la même vue, avec un message.
+     * Turbo reçoit seulement les morceaux de page à remplacer ; sans JavaScript, le navigateur est redirigé.
+     *
+     * @param int                          $status    Statut du flux ; la redirection reste un 303
+     * @param FormInterface<TaskData>|null $emptyForm Remplace le formulaire d'ajout dans le flux
      */
-    private function changed(Request $request, ListView $view, string $message): Response
+    private function changed(Request $request, ListView $view, string $message, int $status = Response::HTTP_OK, ?FormInterface $emptyForm = null): Response
     {
+        if (TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {
+            $request->setRequestFormat(TurboBundle::STREAM_FORMAT);
+
+            return $this->render('task/changed.stream.html.twig', ['view' => $view, 'message' => $message, 'form' => $emptyForm], new Response(status: $status));
+        }
+
         $this->addFlash('notice', $message);
 
         return $this->redirectToRoute('app_task_index', $view->query(), Response::HTTP_SEE_OTHER);
@@ -153,9 +164,17 @@ final class TaskController extends AbstractController
      *
      * @return FormInterface<TaskData>
      */
+    private function createTaskForm(string $name, TaskData $data): FormInterface
+    {
+        return $this->formFactory->createNamed($name, TaskType::class, $data);
+    }
+
+    /**
+     * @return FormInterface<TaskData>
+     */
     private function handleTaskForm(Request $request, string $name, TaskData $data): FormInterface
     {
-        $form = $this->formFactory->createNamed($name, TaskType::class, $data);
+        $form = $this->createTaskForm($name, $data);
         $form->handleRequest($request);
         // Un POST sans formulaire n'est pas « soumis » pour Symfony : on le traite comme un envoi vide (422).
         if ($request->isMethod('POST') && !$form->isSubmitted()) {

@@ -5,12 +5,16 @@
 {% block body %}
     <h1>Modifier une tâche</h1>
 
-    {{ form_start(form, {action: path('app_task_edit', view.query|merge({id: task.id}))}) }}
-        {{ form_errors(form) }}
-        {{ form_row(form.title) }}
-        <div class="form-actions">
-            <button type="submit">Enregistrer</button>
-            <a href="{{ path('app_task_index', view.query) }}">Annuler</a>
-        </div>
-    {{ form_end(form) }}
+    {# La liste n'utilise que le contenu de la frame. Ouverte seule, dans un autre onglet par exemple, cette page
+       n'a pas de liste à mettre à jour : data-turbo="false" y garde les envois et les liens ordinaires. #}
+    <turbo-frame id="task-{{ task.id }}-frame" data-turbo="false">
+        {{ form_start(form, {action: path('app_task_edit', view.query|merge({id: task.id}))}) }}
+            {{ form_errors(form) }}
+            {{ form_row(form.title, {attr: {autofocus: true}}) }}
+            <div class="form-actions">
+                <button type="submit">Enregistrer</button>
+                <a href="{{ path('app_task_index', view.query) }}">Annuler</a>
+            </div>
+        {{ form_end(form) }}
+    </turbo-frame>
 {% endblock %}

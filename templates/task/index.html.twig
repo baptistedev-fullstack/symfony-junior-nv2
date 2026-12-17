@@ -3,7 +3,10 @@
 {% block body %}
     <h1>Liste de tâches</h1>
 
-    {{ include('task/_new.html.twig') }}
+    {{ include('task/_new.html.twig', {autofocus: form.vars.submitted}) }}
+
+    {# Hors de #status : une panne est annoncée tout de suite, sans effacer le dernier message. #}
+    <div class="problem" role="alert" data-controller="problem" data-action="turbo:fetch-request-error@document->problem#show turbo:frame-missing@document->problem#show turbo:before-fetch-request@document->problem#clear"></div>
 
     {# Toujours présent, même vide : un lecteur d'écran n'annonce que ce qui change dans un élément déjà là. #}
     <div id="status" role="status">
@@ -12,5 +15,7 @@
         {%- endfor -%}
     </div>
 
-    {{ include('task/_list.html.twig') }}
+    <div data-controller="focus" data-action="turbo:submit-start@document->focus#remember turbo:frame-load->focus#restore">
+        {{ include('task/_list.html.twig') }}
+    </div>
 {% endblock %}

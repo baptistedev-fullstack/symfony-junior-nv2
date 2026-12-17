@@ -8,7 +8,7 @@
 {% extends 'form_div_layout.html.twig' %}
 
 {% block form_row_render -%}
-    {%- set row_class = 'field' ~ (errors|length > 0 ? ' field-invalid' : '') ~ ('checkbox' in block_prefixes ? ' field-checkbox' : '') -%}
+    {%- set row_class = 'field' ~ (errors|length > 0 ? ' field-invalid' : '') -%}
     {%- set row_attr = row_attr|merge({class: (row_attr.class|default('') ~ ' ' ~ row_class)|trim}) -%}
     <div{% with {attr: row_attr} %}{{ block('attributes') }}{% endwith %}>
         {{- form_label(form) -}}

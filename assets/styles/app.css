@@ -100,6 +100,18 @@ button:focus-visible,
     padding: 0.625rem 0;
 }
 
+/* Message d'une panne (problem_controller.js). Il reste visible même si l'action vient du bas de la liste. */
+.problem:not(:empty) {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 1;
+    margin: 1rem 0 0;
+    padding: 0.5rem 1rem;
+    border-left: 4px solid #b00020;
+    background: #fdecea;
+    color: #7a0016;
+}
+
 /* Message après une action */
 .flash {
     margin: 1rem 0 0;
@@ -149,7 +161,7 @@ button:focus-visible,
     list-style: none;
 }
 
-/* Petit écran : les actions passent sous le titre */
+/* Petit écran : les actions passent sous le titre. <turbo-frame> remplit la ligne <li>. */
 .task {
     display: flex;
     flex-wrap: wrap;
@@ -157,6 +169,13 @@ button:focus-visible,
     justify-content: flex-end;
     gap: 0 0.5rem;
     border-bottom: 1px solid #ccc;
+}
+
+/* Formulaire ouvert dans la ligne */
+.task > form[name="edit"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem 0;
 }
 
 .task-state {

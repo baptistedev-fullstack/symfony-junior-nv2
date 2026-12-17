@@ -1,5 +1,6 @@
+{# autofocus : quand Turbo remplace ce formulaire, le focus y revient. #}
 {{ form_start(form, {action: path('app_task_index', view.query), attr: {id: 'new-task'}}) }}
     {{ form_errors(form) }}
-    {{ form_row(form.title, {label: 'Nouvelle tâche'}) }}
+    {{ form_row(form.title, {label: 'Nouvelle tâche', attr: {autofocus: autofocus}}) }}
     <button type="submit">Ajouter</button>
 {{ form_end(form) }}
