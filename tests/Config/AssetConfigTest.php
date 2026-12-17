@@ -51,6 +51,20 @@ class AssetConfigTest extends WebTestCase
     }
 
     /**
+     * Avec debug, Symfony relit la configuration si elle a changé : sinon, le test lirait un ancien cache de production.
+     */
+    public function testBrokenImportStopsTheProductionBuild(): void
+    {
+        $kernel = static::bootKernel(['environment' => 'prod', 'debug' => true]);
+        $command = new CommandTester((new Application($kernel))->find('debug:config'));
+
+        $command->execute(['name' => 'asset_mapper', 'path' => 'missing_import_mode']);
+
+        $command->assertCommandIsSuccessful();
+        $this->assertMatchesRegularExpression('/^strict$/m', $command->getDisplay());
+    }
+
+    /**
      * Le script de la recette Stimulus ajoute un second contrôle, que Symfony exige ensuite pendant toute la session :
      * dès que les scripts ne se chargent plus, chaque envoi serait refusé.
      */

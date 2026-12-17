@@ -34,6 +34,8 @@ class TaskStreamTest extends WebTestCase
 
         $this->assertStream(200, $message);
         $this->assertSame('replace', $crawler->filter('turbo-stream[target=tasks]')->attr('action'));
+        // Avec method="morph", le formulaire ouvert dans une frame resterait ouvert.
+        $this->assertCount(0, $crawler->filter('turbo-stream[method]'));
         $this->assertSame('update', $crawler->filter('turbo-stream[target=status]')->attr('action'));
         // Seul l'ajout touche au formulaire : une autre action n'efface pas un titre en cours de saisie.
         $this->assertCount('ajouter' === $action ? 3 : 2, $crawler->filter('turbo-stream'));
