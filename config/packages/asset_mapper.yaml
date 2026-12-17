@@ -10,3 +10,8 @@ asset_mapper:
     importmap_integrity_algorithms: [sha384]
     # Par défaut, les anciens navigateurs chargent un script depuis ga.jspm.io. Ils gardent ici la version sans JavaScript.
     importmap_polyfill: false
+
+when@prod:
+    asset_mapper:
+        # Un import vers un fichier introuvable fait échouer asset-map:compile, au lieu d'un simple avertissement.
+        missing_import_mode: strict
