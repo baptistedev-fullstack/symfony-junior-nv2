@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une tâche - Liste de tâches{% endblock %}
+
+{% block body %}
+    <h1>Modifier une tâche</h1>
+
+    {{ form_start(form, {action: path('app_task_edit', view.query|merge({id: task.id}))}) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.title) }}
+        <div class="form-actions">
+            <button type="submit">Enregistrer</button>
+            <a href="{{ path('app_task_index', view.query) }}">Annuler</a>
+        </div>
+    {{ form_end(form) }}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Liste de tâches</h1>
+
+    {{ include('task/_new.html.twig') }}
+
+    {# Toujours présent, même vide : un lecteur d'écran n'annonce que ce qui change dans un élément déjà là. #}
+    <div id="status" role="status">
+        {%- for message in app.flashes('notice') -%}
+            <p class="flash">{{ message }}</p>
+        {%- endfor -%}
+    </div>
+
+    {{ include('task/_list.html.twig') }}
+{% endblock %}
