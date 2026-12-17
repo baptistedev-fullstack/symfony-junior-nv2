@@ -85,7 +85,7 @@ On n'en a pas besoin pour développer. Si vous essayez, sachez trois choses :
 
 ### Dans Docker, les anciens modules peuvent rester
 
-Le conteneur garde ses modules dans un volume à part. Si `importmap.php` change sur votre machine, par exemple après un `git pull`, `docker compose up -d --build` **garde les anciens modules, sans message**. Il faut ajouter `-V` :
+Le conteneur garde ses modules dans un volume à part. Si `importmap.php` change alors que ce conteneur existe encore, par exemple après un `git pull`, `docker compose up -d --build` **garde les anciens modules, sans message**. Il faut ajouter `-V` :
 
 ```bash
 docker compose up -d --build --wait -V

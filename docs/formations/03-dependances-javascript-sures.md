@@ -80,7 +80,7 @@ L'essai a été fait avec un fichier Turbo modifié : il est bloqué, et la page
    docker compose exec -e APP_ENV=prod -e APP_DEBUG=0 app php bin/console asset-map:compile
    ```
 
-   Ouvrez le fichier `turbo.index-….js` dans `public/assets/vendor/@hotwired/turbo/`. Ajoutez `// modifié` sur une nouvelle ligne, à la fin. Rechargez le site avec la console du navigateur ouverte : elle dit « Failed to find a valid digest in the 'integrity' attribute ». Ajoutez une tâche : cela marche encore, avec un rechargement complet.
+   Ouvrez le fichier `turbo.index-….js` dans `public/assets/vendor/@hotwired/turbo/`. Ajoutez `// modifié` sur une nouvelle ligne, à la fin. Ouvrez la console du navigateur, puis rechargez le site **sans le cache** : Ctrl+Maj+R, ou Cmd+Maj+R sur macOS. Un rechargement ordinaire ne montrerait rien. Le nom du fichier n'a pas changé, et Symfony a dit au navigateur de garder sa copie une semaine sans la redemander (`max-age=604800, immutable`). La console dit « Failed to find a valid digest in the 'integrity' attribute ». Ajoutez une tâche : cela marche encore, avec un rechargement complet.
 
    Supprimez ensuite les fichiers compilés :
 

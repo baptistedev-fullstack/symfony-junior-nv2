@@ -50,6 +50,28 @@ class DocsConsistencyTest extends TestCase
         self::assertSame([], $broken, 'Liens relatifs cassés.');
     }
 
+    public function testAnchorsPointToAnExistingHeading(): void
+    {
+        $checked = 0;
+        $broken = [];
+        foreach ($this->markdownFiles() as $file) {
+            foreach ($this->relativeLinks($file, withInternalAnchors: true) as $link) {
+                [$path, $anchor] = explode('#', $link, 2) + [1 => ''];
+                $target = '' === $path ? $file : \dirname($file).'/'.$path;
+                if ('' === $anchor || !str_ends_with($target, '.md')) {
+                    continue;
+                }
+                ++$checked;
+                if (!\in_array($anchor, $this->anchors($target), true)) {
+                    $broken[] = $this->fromRoot($file).' -> '.$link;
+                }
+            }
+        }
+
+        self::assertGreaterThan(0, $checked, 'Aucune ancre trouvée.');
+        self::assertSame([], $broken, 'Ancres sans titre correspondant.');
+    }
+
     public function testEveryConceptFileLinksToProjectCode(): void
     {
         $files = glob(self::ROOT.'/docs/formations/0*.md') ?: [];
@@ -137,24 +159,53 @@ class DocsConsistencyTest extends TestCase
     }
 
     /**
-     * Renvoie les cibles des liens Markdown, sans les URL absolues ni les ancres internes.
+     * Renvoie les cibles des liens Markdown, sans les URL absolues. Les ancres de la page même (« #titre ») sont sur demande.
      *
      * @return list<string>
      */
-    private function relativeLinks(string $file): array
+    private function relativeLinks(string $file, bool $withInternalAnchors = false): array
     {
-        $markdown = is_file($file) ? file_get_contents($file) : '';
-        $withoutFences = preg_replace('/^```.*?^```/ms', '', $markdown);
-        preg_match_all('/\]\(([^)\s]*)[^)]*\)/', $withoutFences, $matches);
+        preg_match_all('/\]\(([^)\s]*)[^)]*\)/', $this->withoutFences($file), $matches);
 
         $links = [];
         foreach ($matches[1] as $target) {
-            if (!preg_match('#^https?://#', $target) && !str_starts_with($target, '#')) {
+            if (!preg_match('#^https?://#', $target) && ($withInternalAnchors || !str_starts_with($target, '#'))) {
                 $links[] = $target;
             }
         }
 
         return $links;
+    }
+
+    /**
+     * Les ancres que GitHub donne aux titres : minuscules, accents gardés, ponctuation retirée, espaces en tirets.
+     * Un titre répété reçoit « -1 », puis « -2 ».
+     *
+     * @return list<string>
+     */
+    private function anchors(string $file): array
+    {
+        preg_match_all('/^#{1,6} +(.+)$/m', $this->withoutFences($file), $matches);
+
+        $anchors = [];
+        $seen = [];
+        foreach ($matches[1] as $heading) {
+            $text = preg_replace('/\[([^\]]*)\]\([^)]*\)/', '$1', trim($heading));
+            $anchor = str_replace(' ', '-', preg_replace('/[^\p{L}\p{M}\p{N}_ -]/u', '', mb_strtolower($text)));
+            $count = $seen[$anchor] ?? 0;
+            $seen[$anchor] = $count + 1;
+            $anchors[] = 0 === $count ? $anchor : $anchor.'-'.$count;
+        }
+
+        return $anchors;
+    }
+
+    /**
+     * Le texte sans les blocs de code, y compris ceux d'une liste, qui sont en retrait.
+     */
+    private function withoutFences(string $file): string
+    {
+        return is_file($file) ? preg_replace('/^ *```.*?^ *```/ms', '', file_get_contents($file)) : '';
     }
 
     /**

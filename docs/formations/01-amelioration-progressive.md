@@ -65,7 +65,7 @@ Le haut sert à Turbo, la bibliothèque JavaScript de ce niveau. Le bas sert au 
 
 ### La protection CSRF ne dépend pas d'un script
 
-**CSRF** désigne une requête envoyée par un autre site à l'insu du visiteur. Symfony la bloque en vérifiant d'où vient la requête, grâce à l'en-tête `Sec-Fetch-Site`, sinon `Origin`, sinon `Referer`. Le navigateur les ajoute seul, avec ou sans JavaScript.
+**CSRF** désigne une requête envoyée par un autre site à l'insu du visiteur. Symfony la bloque en vérifiant d'où vient la requête, grâce à l'en-tête `Sec-Fetch-Site`. S'il est absent, il suffit que `Origin` ou `Referer` désigne notre site. Le navigateur ajoute ces en-têtes seul, avec ou sans JavaScript.
 
 Les recettes de Stimulus et de Turbo installent un second contrôle : le fichier `csrf_protection_controller.js` et l'option `check_header: true`. **Ce projet les a retirés.** Voici l'essai qui a décidé :
 

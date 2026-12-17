@@ -76,6 +76,8 @@ Si le réseau est coupé quand on clique sur un filtre, la page d'erreur du navi
 
 Après un filtre ou un tri, le focus repart en haut de la page, comme après un chargement ordinaire. Au clavier, il faut traverser de nouveau le formulaire. C'est une limite de ce projet.
 
+C'est aussi une nouvelle liste : une ligne ouverte avec « Modifier » se ferme, et le texte non enregistré est perdu. Les lignes ouvertes ne sont gardées qu'après une action sur une tâche, voir [la fiche 6](06-stimulus.md#focus--garder-le-focus-et-les-brouillons).
+
 ## À essayer
 
 1. Ouvrez la console du navigateur et posez un témoin :

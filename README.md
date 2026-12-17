@@ -42,7 +42,7 @@ docker compose down
 
 Les tâches sont gardées pour la prochaine fois. `docker compose down -v` supprime aussi les données.
 
-Si `importmap.php` ou `composer.lock` a changé depuis la dernière fois, démarrez avec `docker compose up -d --build --wait -V`. Sans `-V`, les anciens paquets restent, sans message : voir [docker.md](docs/docker.md#après-un-changement-dimportmapphp).
+Si `importmap.php` ou `composer.lock` a changé depuis la dernière fois, démarrez avec `docker compose up -d --build --wait -V`. Sans `-V`, les anciens paquets restent, sans message, si les conteneurs existent encore : voir [docker.md](docs/docker.md#après-un-changement-dimportmapphp).
 
 ## Démarrage avec la Symfony CLI
 

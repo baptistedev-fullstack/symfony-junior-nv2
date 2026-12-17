@@ -49,7 +49,9 @@ Dans l'ordre : voir les conteneurs, lire le journal du site, ouvrir `psql` dans 
     volumes:
       - .:/app
       - /app/vendor
+      # …
       - /app/assets/vendor
+      # …
 ```
 
 La première ligne rend votre dossier visible dans le conteneur : une modification se voit tout de suite. Elle rend aussi lisibles, dans ce conteneur de développement, vos fichiers locaux, `.env.local` et clés de déchiffrement compris ; ils ne sont pas dans l'image, car [.dockerignore](../.dockerignore) les exclut.
@@ -60,15 +62,17 @@ Ces deux lignes créent des volumes anonymes, remplis à partir de l'image.
 
 ### Après un changement d'`importmap.php`
 
-Un volume anonyme se remplit **une seule fois**, à sa création. Ensuite, il est gardé, même si l'image est reconstruite.
+Un volume anonyme se remplit **une seule fois**, à sa création. Tant que le conteneur `app` existe, même arrêté, Docker garde ce volume quand il remplace le conteneur, y compris après une reconstruction de l'image.
 
-Conséquence : `importmap.php` change sur votre machine, par un `git pull` ou par `importmap:update`. Vous lancez `docker compose up -d --build`. La nouvelle image contient les nouveaux modules, mais le conteneur garde les anciens. **Aucun message ne le dit.** L'essai a été fait en changeant la version de Turbo : le site servait toujours l'ancienne.
+Conséquence : `importmap.php` change sur votre machine, par un `git pull` ou par `importmap:update`. Le conteneur existe encore, et vous lancez `docker compose up -d --build`. La nouvelle image contient les nouveaux modules, mais le conteneur garde les anciens. **Aucun message ne le dit.** L'essai a été fait en changeant la version de Turbo : le site servait toujours l'ancienne.
 
 Le remède est `-V`, ou `--renew-anon-volumes`. Cette option recrée les volumes anonymes :
 
 ```bash
 docker compose up -d --build --wait -V
 ```
+
+Après un `docker compose down`, le conteneur n'existe plus : le suivant reçoit des volumes neufs, et `-V` n'est pas nécessaire. Il ne gêne pas non plus : dans le doute, ajoutez-le.
 
 La base n'est pas touchée : `database_data` est un volume **nommé**. Les tâches étaient toujours là après l'essai.
 
@@ -89,8 +93,6 @@ docker compose exec app php bin/console importmap:install
 - **Le mot de passe de la base l'est aussi** : `!ChangeMe!` est la valeur de la recette Symfony, connue de tous.
 - **Le site tourne avec l'utilisateur `root`**, qui a tous les droits. Vérifiez-le avec `docker compose exec app whoami`.
 - **Le site répond en HTTP simple**, sans chiffrement.
-
-L'en-tête du `Dockerfile` parle aussi de comptes de démonstration. Cette phrase vient du niveau précédent : ce projet n'a aucun compte.
 
 Ce qui protège la base n'est pas son mot de passe : personne d'autre ne peut la joindre. [compose.override.yaml](../compose.override.yaml) publie son port sur `127.0.0.1` seulement, votre propre machine :
 

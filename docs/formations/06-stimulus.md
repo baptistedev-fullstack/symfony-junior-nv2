@@ -79,7 +79,7 @@ La ligne et la saisie restent en place : on peut réessayer.
 
 Le contrôleur ne s'occupe que des **formulaires et des frames**. Pour un lien ordinaire, comme un filtre, il laisse faire le navigateur.
 
-Pourquoi une liste des envois en cours ? Si une autre réponse a remplacé la liste entre-temps, le formulaire n'est plus dans la page. Turbo envoie alors son événement à `<html>`, et on ne sait plus d'où il vient. La liste permet de le reconnaître.
+Pourquoi une liste des envois en cours ? Si une autre réponse a remplacé la liste entre-temps, le formulaire n'est plus dans la page. Turbo envoie alors son événement à `<html>`, et on ne sait plus d'où il vient. La liste permet de le reconnaître. Elle est déclarée en haut du fichier, hors de la classe : un changement de filtre remplace la page, donc le contrôleur, et une liste rangée dans le contrôleur serait perdue avec lui.
 
 ### Une ligne de réglage
 
