@@ -13,6 +13,7 @@ services:
       - .:/app
       - /app/vendor
       # Les modules JavaScript téléchargés à la construction de l'image : le dossier du projet, monté ci-dessus, les masquerait.
+      # Après un changement d'importmap.php : docker compose up -d --build -V, sinon les anciens modules restent.
       - /app/assets/vendor
       - caddy_data:/data
       - caddy_config:/config
