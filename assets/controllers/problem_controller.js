@@ -2,6 +2,9 @@ import { Controller } from '@hotwired/stimulus';
 
 const ACTIONS = 'form, turbo-frame';
 
+// Hors de la classe : un changement de filtre recrée le contrôleur, et les envois en cours seraient oubliés.
+const pending = new Set();
+
 /*
  * Dit qu'un formulaire ou une frame a échoué : réseau coupé, ou erreur du serveur.
  * La page reste en place, saisie comprise, pour réessayer.
@@ -11,14 +14,12 @@ const ACTIONS = 'form, turbo-frame';
  * alors ses événements à <html>. event.target ne suffit donc pas à reconnaître un formulaire.
  */
 export default class extends Controller {
-    pending = new Set();
-
     start({ detail }) {
-        this.pending.add(detail.formSubmission);
+        pending.add(detail.formSubmission);
     }
 
     end({ detail }) {
-        this.pending.delete(detail.formSubmission);
+        pending.delete(detail.formSubmission);
     }
 
     checkRequest(event) {
@@ -30,7 +31,7 @@ export default class extends Controller {
     checkResponse(event) {
         const { serverError, location } = event.detail.fetchResponse;
         // Cet événement ne donne pas la requête : on retrouve l'envoi par son adresse.
-        const isSubmission = () => [...this.pending].some(({ fetchRequest }) => fetchRequest.url.href === location.href);
+        const isSubmission = () => [...pending].some(({ fetchRequest }) => fetchRequest.url.href === location.href);
 
         if (serverError && (event.target.matches(ACTIONS) || isSubmission())) {
             this.show(event);
