@@ -111,6 +111,8 @@ Il s'arrête au premier écart, avec la valeur attendue et la valeur reçue. Il 
 | Compiler les assets comme en production | Les trois commandes de [la fiche 2](formations/02-assetmapper.md#à-essayer), avec le nettoyage |
 | Vérifier le site contre PostgreSQL | `bash tests/verifier-postgresql.sh http://localhost:8080` |
 
+`importmap:audit` interroge GitHub, qui limite les requêtes anonymes par adresse IP. Les machines de la CI partagent la leur, et la première CI de ce projet a échoué ainsi, sur une erreur 403. La commande s'identifie donc avec `GITHUB_TOKEN`, un jeton en lecture seule que GitHub crée pour chaque job. [http_client.yaml](../config/packages/http_client.yaml) ne l'envoie qu'à cette adresse. Sur votre machine, la variable est absente et la requête reste anonyme.
+
 Un audit peut échouer sans changement de votre part : une faille vient d'être publiée. Voir [la fiche 3](formations/03-dependances-javascript-sures.md#attendre-une-semaine).
 
 ## Ce qui viendra plus tard

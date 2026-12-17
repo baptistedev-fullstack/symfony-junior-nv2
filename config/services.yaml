@@ -21,3 +21,6 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    # Le jeton ne part que vers l'adresse de config/packages/http_client.yaml ; les autres requêtes restent anonymes.
+    asset_mapper.http_client: '@github_advisories.client'

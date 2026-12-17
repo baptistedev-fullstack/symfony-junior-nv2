@@ -79,7 +79,7 @@ Les recettes créent aussi `csrf_protection_controller.js` et un exemple, `hello
 | [routes.yaml](../config/routes.yaml) | Le chargement des routes par attributs | Recette |
 | [routes/framework.yaml](../config/routes/framework.yaml) | La route d'aperçu des erreurs, en `dev` | Recette |
 | [routes/web_profiler.yaml](../config/routes/web_profiler.yaml) | Les routes du Profiler, en `dev` | Recette |
-| [services.yaml](../config/services.yaml) | La déclaration des classes de `src/` comme services | Recette |
+| [services.yaml](../config/services.yaml) | La déclaration des classes de `src/` comme services, et le client HTTP d'AssetMapper | Recette, puis adapté |
 | [preload.php](../config/preload.php) | Une optimisation de `prod`, inutilisée ici | Recette |
 | [reference.php](../config/reference.php) et [schema.json](../config/schema.json) | La description de toutes les options, à ne pas modifier | Généré |
 | [packages/asset_mapper.yaml](../config/packages/asset_mapper.yaml) | **Les réglages des scripts** : délai, empreintes, compilation stricte | Recette, puis complété |
@@ -89,6 +89,7 @@ Les recettes créent aussi `csrf_protection_controller.js` et un exemple, `hello
 | [packages/doctrine_migrations.yaml](../config/packages/doctrine_migrations.yaml) | Le dossier des migrations | Recette |
 | [packages/form.yaml](../config/packages/form.yaml) | Le jeton CSRF des formulaires | Recette |
 | [packages/twig.yaml](../config/packages/twig.yaml) | Les réglages de Twig, dont le thème de formulaire | Recette, puis complété |
+| [packages/http_client.yaml](../config/packages/http_client.yaml) | Le jeton de la CI pour `importmap:audit` | Écrit |
 | [packages/translation.yaml](../config/packages/translation.yaml) | Le dossier des traductions | Recette |
 | [packages/cache.yaml](../config/packages/cache.yaml), [packages/routing.yaml](../config/packages/routing.yaml), [packages/validator.yaml](../config/packages/validator.yaml), [packages/web_profiler.yaml](../config/packages/web_profiler.yaml) | Les réglages du cache, du routeur, de la validation et du Profiler | Recette |
 

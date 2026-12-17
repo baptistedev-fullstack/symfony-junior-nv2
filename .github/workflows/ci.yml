@@ -100,7 +100,10 @@ jobs:
       - name: Auditer les dépendances PHP
         run: composer audit
 
+      # Jeton créé par GitHub pour ce job, en lecture seule : sans lui, la limite par adresse IP fait échouer l'audit au hasard.
       - name: Auditer les dépendances JavaScript
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: php bin/console importmap:audit
 
       # En dernier : la commande écrit dans public/assets et var/assets, que rien d'autre n'utilise ensuite.
