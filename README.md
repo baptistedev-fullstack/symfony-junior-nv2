@@ -129,8 +129,9 @@ Elles sont assumées à ce niveau.
 
 - **Après un filtre ou un tri, le focus repart en haut de la page**, et une ligne ouverte en modification se ferme. Voir [la fiche 4](docs/formations/04-turbo-drive.md#ce-que-drive-ne-fait-pas).
 - **Si des réponses arrivent dans le désordre**, ou si une réponse lente arrive après un changement de filtre, la liste affichée peut être fausse jusqu'à l'action suivante. La base reste juste.
+- **Changer de filtre pendant un ajout lent fait perdre sa réponse** : ni message ni alerte. La tâche a pu être ajoutée ou non : vérifiez la liste avant de recommencer.
 - **Ce qu'on tape dans « Ajouter » pendant une réponse lente est effacé.**
-- **Un clic sur « Modifier » est perdu** si la liste est remplacée au même moment. Voir [la fiche 5](docs/formations/05-turbo-frames-et-streams.md#quand-deux-réponses-se-croisent) pour ces trois cas.
+- **Un clic sur « Modifier » est perdu** si la liste est remplacée au même moment. Voir [la fiche 5](docs/formations/05-turbo-frames-et-streams.md#quand-deux-réponses-se-croisent) pour ces quatre cas.
 - **Un brouillon est perdu sans message** si la tâche ouverte a disparu de la vue, supprimée ou cochée dans un autre onglet. Voir [la fiche 6](docs/formations/06-stimulus.md#focus--garder-le-focus-et-les-brouillons).
 
 **Sans JavaScript :**

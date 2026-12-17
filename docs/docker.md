@@ -74,6 +74,8 @@ docker compose up -d --build --wait -V
 
 Après un `docker compose down`, le conteneur n'existe plus : le suivant reçoit des volumes neufs, et `-V` n'est pas nécessaire. Il ne gêne pas non plus : dans le doute, ajoutez-le.
 
+Dans les deux cas, les anciens volumes anonymes restent sur le disque, inutilisés : ils prennent de la place, mais ne gênent pas le site.
+
 La base n'est pas touchée : `database_data` est un volume **nommé**. Les tâches étaient toujours là après l'essai.
 
 La même commande règle le même problème pour `vendor/`, après un changement de `composer.lock`.

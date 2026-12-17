@@ -89,13 +89,14 @@ Commencez par une frame. Prenez un flux quand un second endroit doit changer.
 
 Léa supprime une tâche dans un onglet. Dans l'autre, la ligne est encore là, et elle la coche. Le serveur répond un flux en **404** : la liste à jour et « Cette tâche n'existe plus. ». Turbo applique un flux quel que soit son statut. Le 404 reste juste pour les journaux et les outils.
 
-Si elle clique sur « Modifier », la réponse est la page 404 du site. La frame attendue n'y est pas. Le projet affiche alors cette page en entier, voir [la fiche 6](06-stimulus.md#problem--dire-quune-action-a-échoué).
+Si elle clique sur « Modifier », la réponse est une page 404 : celle du site en production, la page d'exception de Symfony en développement. La frame attendue n'y est pas. Le projet affiche alors cette page en entier, voir [la fiche 6](06-stimulus.md#problem--dire-quune-action-a-échoué).
 
 ### Quand deux réponses se croisent
 
-Chaque réponse contient la liste telle que le serveur la voyait à ce moment. Trois situations peuvent donc surprendre, surtout sur un réseau lent :
+Chaque réponse contient la liste telle que le serveur la voyait à ce moment. Quatre situations peuvent donc surprendre, surtout sur un réseau lent :
 
 - Deux réponses arrivent dans le désordre, ou une réponse lente arrive après un changement de filtre. La liste affichée peut être fausse jusqu'à l'action suivante. **La base, elle, est juste.**
+- **Changer de filtre pendant un ajout lent fait perdre sa réponse** : ni message ni alerte. La tâche a pu être ajoutée ou non : vérifiez la liste avant de recommencer.
 - On tape dans « Ajouter » pendant que l'ajout précédent attend sa réponse. Cette frappe est effacée avec l'ancien formulaire.
 - On clique sur « Modifier » et la liste est remplacée au même moment. La ligne reste fermée : il faut cliquer de nouveau.
 

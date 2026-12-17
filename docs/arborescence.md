@@ -23,7 +23,7 @@ Junior-Nv2/
 | Fichier | Rôle | Origine |
 |---|---|---|
 | [README.md](../README.md) | Présentation du niveau et démarrage | Écrit |
-| [AGENTS.md](../AGENTS.md) | Consignes pour les assistants de code | Recette |
+| [AGENTS.md](../AGENTS.md) | Consignes pour les assistants de code | Recette, puis adapté |
 | [LICENSE](../LICENSE) | Licence MIT | Écrit |
 | [composer.json](../composer.json) | Les dépendances PHP demandées | Généré, puis complété |
 | [composer.lock](../composer.lock) | Les versions exactes installées | Généré par Composer |
