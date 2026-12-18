@@ -167,7 +167,7 @@ Elles sont assumées à ce niveau.
 ## Navigation dans le parcours
 
 - Niveau précédent : [symfony-junior-nv1](https://github.com/baptistedev-fullstack/symfony-junior-nv1).
-- Niveau suivant : [symfony-junior-nv3](https://github.com/baptistedev-fullstack/symfony-junior-nv3) (à venir).
+- Niveau suivant : [symfony-junior-nv3](https://github.com/baptistedev-fullstack/symfony-junior-nv3) : prise de rendez-vous avec emails en arrière-plan.
 
 ## Licence
 
