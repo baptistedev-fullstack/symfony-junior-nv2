@@ -166,6 +166,8 @@ Un nom qui commence par `_` désigne un morceau de page, inclus par d'autres gab
 | [verifier-couverture.php](../tests/verifier-couverture.php) | Le seuil de couverture. PHPUnit ne le lance pas |
 | [KernelTest.php](../tests/KernelTest.php) | Les dates relues en UTC |
 | [Config/AssetConfigTest.php](../tests/Config/AssetConfigTest.php) | Les empreintes, le délai, et aucun script venu d'ailleurs |
+| [Config/AssetMapperTokenTest.php](../tests/Config/AssetMapperTokenTest.php) | Le jeton de la CI : envoyé à GitHub pour l'audit, et à personne d'autre |
+| [Support/RecordingHttpClient.php](../tests/Support/RecordingHttpClient.php) | Le client HTTP des tests, qui note les requêtes d'AssetMapper au lieu de les envoyer |
 | [Config/DatabaseConfigTest.php](../tests/Config/DatabaseConfigTest.php) | Le garde-fou : PostgreSQL, et la base `app_test` |
 | [Entity/TaskTest.php](../tests/Entity/TaskTest.php) | L'état, le titre et la date d'une tâche |
 | [Repository/TaskRepositoryTest.php](../tests/Repository/TaskRepositoryTest.php) | Les filtres, les tris et l'ordre français |
