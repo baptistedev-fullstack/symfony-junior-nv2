@@ -23,4 +23,15 @@ services:
     # please note that last definitions always *replace* previous ones
 
     # Le jeton ne part que vers l'adresse de config/packages/http_client.yaml ; les autres requêtes restent anonymes.
+    # Si Symfony renommait ce service, l'audit redeviendrait anonyme sans erreur : AssetMapperTokenTest le verrait.
     asset_mapper.http_client: '@github_advisories.client'
+
+when@test:
+    services:
+        # Les requêtes des commandes importmap (GitHub, jsDelivr) sont notées au lieu d'aller sur le réseau : AssetMapperTokenTest.
+        App\Tests\Support\RecordingHttpClient:
+            decorates: http_client.transport
+            arguments: ['@.inner']
+        test.asset_mapper.importmap.auditor:
+            alias: asset_mapper.importmap.auditor
+            public: true
