@@ -160,6 +160,7 @@ Un nom qui commence par `_` désigne un morceau de page, inclus par d'autres gab
 | Fichier | Rôle |
 |---|---|
 | [bootstrap.php](../tests/bootstrap.php) | Le démarrage des tests (recette) |
+| [TrustedHostsTest.php](../tests/TrustedHostsTest.php) | Un hôte inconnu est refusé, les deux noms locaux sont acceptés |
 | [object-manager.php](../tests/object-manager.php) | Ce que PHPStan lance pour connaître les types de Doctrine |
 | [TaskTrait.php](../tests/TaskTrait.php) | La création et la relecture d'une tâche |
 | [verifier-postgresql.sh](../tests/verifier-postgresql.sh) | Les contrôles du site en marche. PHPUnit ne le lance pas |
