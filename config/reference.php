@@ -91,7 +91,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     constructor?: string,
  *     from_callable?: CallbackType,
  * }
- * @psalm-type AliasType = string|array{
+ * @psalm-type AliasType = string|ReferenceConfigurator|array{
  *     alias: string,
  *     public?: bool,
  *     deprecated?: DeprecationType,
@@ -226,7 +226,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     providers?: array<array{ // Default: []
  *         dsn?: scalar|Param|null,
- *         domains?: array<scalar|Param|null>,
+ *         domains?: list<scalar|Param|null>,
  *         locales?: list<scalar|Param|null>,
  *     }>,
  *     globals?: array<Param|int|string|array{ // Default: []

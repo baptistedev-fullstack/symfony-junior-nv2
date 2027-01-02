@@ -19,6 +19,8 @@ Le numéro majeur de PostgreSQL apparaît aussi dans [.env](../.env) et dans [ci
 
 **Un paquet du système n'a pas de version figée : `linux-libc-dev`.** Il vient de l'image de base et contient des fichiers du noyau Linux, utiles à la compilation. Des failles y ont été corrigées après la construction de cette image. Le `Dockerfile` installe donc la version la plus récente, celle du jour de la construction. La ligne est à retirer quand une image de base plus récente contient la correction.
 
+**Des failles connues restent dans l'image de PostgreSQL.** Relevé du 2 janvier 2027, avec Trivy : des failles graves y sont signalées, alors que c'est la version la plus récente de cette image. Pour PostgreSQL, presque toutes viennent de `gosu`, un petit outil qui ne sert qu'au démarrage. Il faut attendre que leurs auteurs publient une image corrigée, puis la mettre à jour ici.
+
 ## Paquets JavaScript
 
 Ils ne sont pas dans `composer.json`, mais dans [importmap.php](../importmap.php) :
@@ -44,23 +46,23 @@ La première commande cherche des versions plus récentes. La seconde cherche de
 | `doctrine/doctrine-bundle` | 3.4.2 | L'intégration de Doctrine dans Symfony |
 | `doctrine/doctrine-migrations-bundle` | 4.0.1 | Les migrations |
 | `doctrine/orm` | 3.8.0 | L'ORM : l'entité `Task`, son dépôt et l'`EntityManager` |
-| `symfony/asset` | v8.2.2 | Les adresses des fichiers publics |
-| `symfony/asset-mapper` | v8.2.1 | Les scripts et les styles, sans outil Node |
-| `symfony/clock` | v8.2.0 | Le type `DatePoint`, pour la date de création |
-| `symfony/console` | v8.2.2 | Les commandes |
-| `symfony/dotenv` | v8.2.2 | La lecture des fichiers `.env` |
+| `symfony/asset` | v8.2.3 | Les adresses des fichiers publics |
+| `symfony/asset-mapper` | v8.2.3 | Les scripts et les styles, sans outil Node |
+| `symfony/clock` | v8.2.3 | Le type `DatePoint`, pour la date de création |
+| `symfony/console` | v8.2.3 | Les commandes |
+| `symfony/dotenv` | v8.2.3 | La lecture des fichiers `.env` |
 | `symfony/flex` | v2.12.0 | Le plugin Composer qui applique les recettes |
-| `symfony/form` | v8.2.2 | Les formulaires |
-| `symfony/framework-bundle` | v8.2.2 | Le cœur de Symfony |
-| `symfony/http-client` | v8.2.2 | Les requêtes d'AssetMapper, pour télécharger et vérifier les paquets JavaScript |
+| `symfony/form` | v8.2.3 | Les formulaires |
+| `symfony/framework-bundle` | v8.2.3 | Le cœur de Symfony |
+| `symfony/http-client` | v8.2.3 | Les requêtes d'AssetMapper, pour télécharger et vérifier les paquets JavaScript |
 | `symfony/runtime` | v8.2.1 | Le démarrage de l'application depuis `public/index.php` |
 | `symfony/security-csrf` | v8.2.0 | La protection CSRF, sans le reste de la sécurité |
 | `symfony/stimulus-bundle` | v3.9.0 | Le chargement des contrôleurs Stimulus |
-| `symfony/translation` | v8.2.2 | Les messages de Symfony en français |
-| `symfony/twig-bundle` | v8.2.1 | L'intégration de Twig |
+| `symfony/translation` | v8.2.3 | Les messages de Symfony en français |
+| `symfony/twig-bundle` | v8.2.3 | L'intégration de Twig |
 | `symfony/ux-turbo` | v3.9.1 | L'intégration de Turbo |
-| `symfony/validator` | v8.2.2 | Les contraintes de l'objet de saisie |
-| `symfony/yaml` | v8.2.2 | La lecture des fichiers YAML |
+| `symfony/validator` | v8.2.3 | Les contraintes de l'objet de saisie |
+| `symfony/yaml` | v8.2.3 | La lecture des fichiers YAML |
 
 ## Paquets de développement (`require-dev`)
 
@@ -68,17 +70,17 @@ La première commande cherche des versions plus récentes. La seconde cherche de
 |---|---|---|
 | `dama/doctrine-test-bundle` | v8.8.0 | L'annulation des écritures en base après chaque test |
 | `doctrine/doctrine-fixtures-bundle` | 4.3.1 | La commande `doctrine:fixtures:load`, qui **vide la base** avant de la remplir |
-| `friendsofphp/php-cs-fixer` | v3.95.33 | La mise en forme du code |
+| `friendsofphp/php-cs-fixer` | v3.96.2 | La mise en forme du code |
 | `phpstan/extension-installer` | 1.4.4 | Le chargement automatique des extensions de PHPStan |
-| `phpstan/phpstan` | 2.4.0 | L'analyse du code sans l'exécuter |
-| `phpstan/phpstan-doctrine` | 2.1.9 | Ce que PHPStan doit savoir de Doctrine |
+| `phpstan/phpstan` | 2.4.1 | L'analyse du code sans l'exécuter |
+| `phpstan/phpstan-doctrine` | 2.1.10 | Ce que PHPStan doit savoir de Doctrine |
 | `phpstan/phpstan-symfony` | 2.1.3 | Ce que PHPStan doit savoir de Symfony |
-| `phpunit/phpunit` | 13.5.4 | Le lancement des tests |
-| `symfony/browser-kit` | v8.2.2 | Le navigateur simulé des tests |
-| `symfony/css-selector` | v8.2.1 | Les sélecteurs CSS dans les assertions |
+| `phpunit/phpunit` | 13.5.7 | Le lancement des tests |
+| `symfony/browser-kit` | v8.2.3 | Le navigateur simulé des tests |
+| `symfony/css-selector` | v8.2.3 | Les sélecteurs CSS dans les assertions |
 | `symfony/maker-bundle` | 1.68.0 | Les commandes `make:*` |
 | `symfony/stopwatch` | v8.2.0 | Les durées affichées par le Profiler |
-| `symfony/web-profiler-bundle` | v8.2.2 | La barre de debug et le Profiler |
+| `symfony/web-profiler-bundle` | v8.2.3 | La barre de debug et le Profiler |
 
 `pcov`, qui mesure la couverture, est une extension de PHP. Elle est installée dans l'image par le [Dockerfile](../Dockerfile) et dans la CI par `setup-php`.
 
